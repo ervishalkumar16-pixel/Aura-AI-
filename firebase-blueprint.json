@@ -1,0 +1,440 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated AURA AI user account profile, preferences, and quota summary.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "preferredModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "system"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "bn", "ne"]
+        },
+        "subscriptionPlan": {
+          "type": "string",
+          "enum": ["free", "starter", "basic", "pro", "premium"]
+        },
+        "currentPlan": {
+          "type": "string",
+          "enum": ["free", "starter", "basic", "pro", "premium"]
+        },
+        "subscriptionStatus": {
+          "type": "string",
+          "enum": ["free", "active", "past_due", "canceled", "incomplete", "trialing"]
+        },
+        "freeMessagesAllowed": {
+          "type": "number"
+        },
+        "freeMessagesUsed": {
+          "type": "number"
+        },
+        "tokenAllowance": {
+          "type": "number"
+        },
+        "tokensUsed": {
+          "type": "number"
+        },
+        "tokensRemaining": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "createdAt",
+        "lastLoginAt",
+        "accountStatus",
+        "preferredModel",
+        "theme",
+        "language",
+        "subscriptionPlan"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Personal AI conversation owned by a single authenticated user.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "selectedModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "favourite": {
+          "type": "boolean"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "expertId": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "conversationId",
+        "uid",
+        "title",
+        "selectedModel",
+        "createdAt",
+        "updatedAt",
+        "archived",
+        "favourite",
+        "projectId",
+        "expertId"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Single message inside a user's Firestore conversation.",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "attachments": {
+          "type": "array"
+        },
+        "usage": {
+          "type": "object"
+        },
+        "feedback": {
+          "type": "string",
+          "enum": ["", "up", "down"]
+        }
+      },
+      "required": [
+        "messageId",
+        "uid",
+        "conversationId",
+        "role",
+        "content",
+        "model",
+        "provider",
+        "createdAt",
+        "attachments",
+        "usage",
+        "feedback"
+      ]
+    },
+    "UsageLog": {
+      "title": "UsageLog",
+      "description": "Provider-reported message and token usage record scoped to a user.",
+      "type": "object",
+      "properties": {
+        "usageId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requestId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "inputTokens": {
+          "type": "number"
+        },
+        "outputTokens": {
+          "type": "number"
+        },
+        "totalTokens": {
+          "type": "number"
+        },
+        "usageReported": {
+          "type": "boolean"
+        },
+        "messageCounted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "usageId",
+        "uid",
+        "requestId",
+        "model",
+        "provider",
+        "usageReported",
+        "messageCounted",
+        "createdAt"
+      ]
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "Administrator-configured public subscription plan.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 8
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "description", "currency", "active", "updatedAt"]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "Verified Stripe/admin subscription record for a user.",
+      "type": "object",
+      "properties": {
+        "subscriptionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["free", "active", "past_due", "canceled", "incomplete", "trialing"]
+        },
+        "billingInterval": {
+          "type": "string",
+          "enum": ["monthly", "yearly", "lifetime"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["subscriptionId", "uid", "planId", "status", "billingInterval", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Verified Stripe payment record for a user.",
+      "type": "object",
+      "properties": {
+        "paymentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "succeeded", "failed", "refunded"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["paymentId", "uid", "planId", "amount", "currency", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Designated administrator marker document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, preferences, and quota tracking scoped to authenticated user uid."
+    },
+    "/users/{uid}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Conversations belonging to user uid."
+    },
+    "/users/{uid}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages belonging to a user's conversation."
+    },
+    "/users/{uid}/usage/{usageId}": {
+      "schema": { "$ref": "#/entities/UsageLog" },
+      "description": "Append-only message and provider-reported token usage records belonging to user uid."
+    },
+    "/users/{uid}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "Verified subscription status history belonging to user uid."
+    },
+    "/users/{uid}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Verified payment receipts belonging to user uid (never stores card numbers or CVC)."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/Plan" },
+      "description": "Publicly readable subscription plan definitions managed strictly by administrators."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Protected administrator lookup documents."
+    }
+  }
+}

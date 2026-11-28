@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-soft: #f7f7f8;
+  --bg-active: #f1f1f2;
+  --text-primary: #171717;
+  --text-secondary: #777777;
+  --border-subtle: #eaeaea;
+  --accent-color: #16a36a;
+  --accent-blue: #347fe0;
+  --accent-purple: #8254e8;
+  --accent-orange: #e49a43;
+  --accent-red: #de5264;
+  --app-font: 'Plus Jakarta Sans', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.dark {
+  --bg-primary: #0f1115;
+  --bg-soft: #171a21;
+  --bg-active: #20242d;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --border-subtle: #262a34;
+}
+
+html,
+body {
+  font-family: var(--app-font);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft pastel blue-lavender ambient halo behind New Chat greeting (matching reference video) */
+.aura-ambient-halo {
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 47%,
+    rgba(210, 224, 255, 0.56) 0%,
+    rgba(231, 226, 255, 0.34) 44%,
+    rgba(255, 255, 255, 0) 76%
+  );
+}
+
+.dark .aura-ambient-halo {
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 47%,
+    rgba(52, 127, 224, 0.18) 0%,
+    rgba(130, 84, 232, 0.12) 44%,
+    rgba(15, 17, 21, 0) 76%
+  );
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 128, 0.4);
+}
